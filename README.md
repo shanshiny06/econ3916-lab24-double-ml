@@ -34,13 +34,18 @@ observed differences between eligible and ineligible households.
 ## Key Findings
 
 - **Simulation:** With a true effect of 5.0, plain LASSO on Y ~ D + X gave
-  [YOUR VALUE], and Double ML with the same LASSO gave [YOUR VALUE].
+  6.12 (a bias of +22%), and Double ML with the same LASSO gave 4.99
+  (SE 0.24), within 0.01 of the truth.
 - **401(k) eligibility:** Double ML with random forests and 5-fold
-  cross-fitting estimated an effect of [YOUR VALUE] on net financial assets,
-  with a 95% interval of [YOUR VALUE].
-- **Bad controls:** Adding nifa, tw and p401 changed the estimate to
-  [YOUR VALUE]. This shows why controls that are outcomes of the treatment
-  should stay out of the model.
-- **By income quartile:** The estimated effects were [YOUR VALUES].
-- **Estimator by hand:** My dml_by_hand() function returned [YOUR VALUE],
-  matching the Double ML estimate.
+  cross-fitting estimated an effect of $8,633 (SE $1,304) on net financial
+  assets, with a 95% interval of [$6,077, $11,189].
+- **Bad controls:** Adding nifa, tw and p401 changed the estimate to −$835
+  (95% CI [−$1,782, $111], p = 0.084). The effect flipped sign and was no
+  longer distinguishable from zero. This shows why controls that are
+  outcomes of the treatment should stay out of the model.
+- **By income quartile:** The estimated effects were $4,213 in Q1
+  (95% CI [$2,084, $6,342]), $3,421 in Q2 ([$969, $5,873]), $6,991 in Q3
+  ([$3,400, $10,582]) and $19,084 in Q4 ([$11,178, $26,989]). Only the top
+  quartile's interval does not overlap the others.
+- **Estimator by hand:** My dml_by_hand() function returned $8,633.21,
+  matching the Double ML estimate of $8,633.21.
